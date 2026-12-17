@@ -107,16 +107,7 @@ main { max-width: 1050px; margin: auto; padding: 65px 24px 90px; }
 /* Christmas revision cards */
 
 .christmas-cards {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-@media (min-width: 651px) and (max-width: 900px) {
-  .christmas-cards {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .christmas-cards .year10-card {
-    grid-column: 1 / -1;
-  }
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .christmas-card {
@@ -135,6 +126,10 @@ main { max-width: 1050px; margin: auto; padding: 65px 24px 90px; }
   background: linear-gradient(135deg, #244d65, #172d46);
 }
 
+.christmas-card.challenge-card {
+  background: linear-gradient(135deg, #563759, #28203c);
+}
+
 .christmas-card:hover, .christmas-card:focus-visible {
   border-color: #f5c97a;
   box-shadow: 0 12px 35px #0005;
@@ -148,6 +143,7 @@ main { max-width: 1050px; margin: auto; padding: 65px 24px 90px; }
 
 .as-card p { color: #f1dedc; }
 .year10-card p { color: #d7e5f2; }
+.challenge-card p { color: #eadcf0; }
 
 .christmas-decoration {
   position: absolute;
@@ -258,6 +254,20 @@ main { max-width: 1050px; margin: auto; padding: 65px 24px 90px; }
           and energy. Crack the codes and rescue Santa's workshop.
         </p>
         <span class="launch">Accept the mission ↗</span>
+      </a>
+
+      <a class="card christmas-card challenge-card" href="year10_christmas_escape_challenge.html">
+        <div class="christmas-decoration" aria-hidden="true">❄️</div>
+        <div class="christmas-stars" aria-hidden="true">✦ ✧ ✦</div>
+        <div class="icon" aria-hidden="true">⚡</div>
+        <span class="tag">GCSE Physics · Year 10 · Advanced Escape Room</span>
+        <h3>Operation Christmas: Blackout Protocol</h3>
+        <p>
+          Ready for a bigger challenge? Crack harder codes,
+          tackle multi-step energy calculations and manage
+          Santa's limited power supply to save Christmas.
+        </p>
+        <span class="launch">Accept the advanced mission ↗</span>
       </a>
 
     </div>

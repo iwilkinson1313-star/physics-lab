@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102b35">
+<title>Operation Christmas: Blackout Protocol | Physics Lab</title>
+<style>
+:root{color-scheme:dark;--navy:#10232d;--panel:#183540;--text:#f7f5e9;--muted:#b8d1d2;--mint:#9eeac1;--gold:#ffd485;--red:#c8485f;--border:#42616a;--paper:#fff9e8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% 0%,#254b50 0,transparent 50%),radial-gradient(ellipse at 90% 18%,#473147 0,transparent 40%),#0e202a;color:var(--text);font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}a{color:inherit}button,input{font:inherit}button{cursor:pointer;background:#254954;color:var(--text);border:1px solid #54727a;padding:11px 15px;border-radius:10px;font-weight:750}button:hover{background:#315961}button:disabled{cursor:default;opacity:.5}button:focus-visible,input:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:3px}button.primary{background:var(--gold);color:#33271a;border-color:var(--gold)}button.primary:hover{background:#ffe5ae}button.secondary{background:transparent}button.small{font-size:.83rem;padding:8px 12px}input,textarea{background:#0e252e;color:var(--text);border:1px solid #66828a;padding:11px 12px;border-radius:10px;min-width:0;width:100%}textarea{resize:vertical;min-height:90px;font:inherit}input::placeholder,textarea::placeholder{color:#90a9ad}h1,h2,h3,p{margin-top:0}h1,h2,h3{line-height:1.15}h1{font-family:Georgia,serif;font-size:clamp(3rem,9vw,7rem);letter-spacing:-.06em;margin:10px 0 12px}h2{font-family:Georgia,serif;font-size:clamp(1.85rem,4vw,2.9rem);letter-spacing:-.035em;margin:0 0 12px}h3{font-size:1rem;margin-bottom:12px}p{margin-bottom:14px}.eyebrow{color:var(--gold);font-size:.72rem;letter-spacing:.17em;text-transform:uppercase;font-weight:800}.muted{color:var(--muted)}.smalltext{font-size:.82rem}.wrap{max-width:1100px;padding:0 22px;margin:auto}.topbar{padding:17px 0;display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:.84rem}.home{text-decoration:none;color:#d8e6dd}.hero{position:relative;overflow:hidden;border:1px solid #4c696f;border-radius:24px;background:radial-gradient(ellipse at 80% 10%,#74546e 0,transparent 46%),linear-gradient(135deg,#3b2949,#192d42 78%);padding:42px 36px 38px;min-height:325px;isolation:isolate}.hero:before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(circle,#fff 1px,transparent 1.7px),radial-gradient(circle,#ffdfa6 1px,transparent 1.6px);background-size:61px 57px,91px 101px;background-position:12px 17px,24px 8px;opacity:.2;z-index:-1}.hero-copy{position:relative;max-width:700px;z-index:1}.hero p{max-width:610px;color:#dbe4dc;font-size:1.05rem}.hero-art{position:absolute;right:25px;bottom:13px;display:flex;align-items:flex-end;gap:5px;font-size:clamp(4rem,10vw,8.5rem);opacity:.95;pointer-events:none;transform:rotate(-4deg);z-index:0}.hero-art span:first-child{font-size:.63em;transform:rotate(12deg)}.hero-art span:last-child{font-size:.45em;transform:rotate(7deg)}.ribbon{height:8px;border-radius:5px;background:repeating-linear-gradient(120deg,#c64d59 0 13px,#f8e7c5 13px 26px);margin:17px 0 25px}.setup{display:flex;flex-wrap:wrap;gap:14px;align-items:end;margin-top:24px}.team-field{flex:1;min-width:200px;max-width:360px}.team-field label{display:block;font-size:.82rem;font-weight:700;color:#e6f0e5;margin-bottom:5px}.setup input{background:#122c31}.intro-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0 24px}.intro-steps div{background:#18343d;border:1px solid var(--border);border-radius:13px;padding:17px}.intro-steps strong{display:block;margin-bottom:5px;color:#f5dbad}.mission-layout{display:grid;grid-template-columns:265px minmax(0,1fr);gap:17px;align-items:start;margin:20px 0 40px}.sidebar{position:sticky;top:12px;display:flex;flex-direction:column;gap:10px}.panel{background:linear-gradient(145deg,#193a43,#162e37);border:1px solid var(--border);border-radius:17px;padding:19px}.progress-track{height:10px;border-radius:12px;background:#0c2028;overflow:hidden;margin:9px 0}.progress-fill{height:100%;background:linear-gradient(90deg,#78cbb0,#f7d68d);transition:width .25s;width:0}.mission-map{display:grid;gap:7px}.mission-button{display:flex;align-items:center;gap:9px;text-align:left;padding:9px 10px;border-radius:10px;background:#142c37;border-color:#38535c;font-size:.85rem;font-weight:650}.mission-button .day{font-size:1.1rem;min-width:30px;text-align:center;font-family:Georgia,serif;color:var(--gold)}.mission-button .lock{margin-left:auto;font-size:.9rem}.mission-button.active{border:1px solid var(--gold);background:#38514c}.mission-button.done .lock{color:var(--mint)}.mission-button:disabled{opacity:.52}.stage{overflow:hidden;background:#193640;border:1px solid #46656c;border-radius:20px}.stage-header{padding:23px 25px;background:linear-gradient(110deg,#50394e,#213847);border-bottom:1px solid #4b666d;position:relative}.stage-header .icon{font-size:2.3rem;float:right;margin-left:8px}.stage-header .eyebrow{margin-bottom:10px}.stage-header p{color:#d9e7e2;margin:0;max-width:580px}.stage-body{padding:23px 25px}.stage-body h3{color:var(--gold)}.story{padding:14px 16px;background:#143039;border-radius:10px;border-left:3px solid #efca85;margin-bottom:18px}.story p:last-child{margin-bottom:0}.challenge{background:#102a33;border:1px solid #41616a;border-radius:12px;padding:16px;margin:12px 0}.challenge p:last-child{margin:0}.field{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.field input{max-width:250px;flex:1}.unit{min-width:70px;color:#b8d1d2;font-weight:650;font-size:.88rem}.row{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin-top:13px}.feedback{padding:11px 14px;border-radius:9px;margin-top:12px;background:#213f48;border-left:3px solid var(--gold);white-space:pre-line}.feedback.good{border-left-color:var(--mint);color:#d5f7e4}.feedback.bad{border-left-color:#ffb3aa;color:#ffdfd8}.hint{background:#3a3c36;border:1px solid #887348;color:#f4e5bd;padding:13px 14px;border-radius:10px;margin-top:10px;white-space:pre-line}.hint p:last-child{margin-bottom:0}.complete{background:#214d42;border:1px solid #6f9c7f;border-radius:12px;padding:17px;margin-top:20px}.complete h3{color:#b9efca}.complete p{color:#e1f4e7}.cryptic label{font-weight:700;display:block;margin-bottom:8px}.cryptic small{color:var(--muted);display:block;margin:7px 0}.tile-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}.tile{display:grid;place-items:center;min-height:66px;text-align:center;padding:8px;font-size:.86rem;background:#2b4d55;color:#fff9e7}.tile[aria-pressed=true]{background:#f6d387;border-color:#ffe2a6;color:#33271a}.solved-group{border:1px solid #79aab0;border-radius:9px;background:#315b60;padding:10px 14px;margin:7px 0}.solved-group strong{color:#fce4a7}.solved-group small{display:block;color:#eaf3ed}.word-history{display:grid;gap:9px;margin:14px 0}.wordrow{display:flex;flex-wrap:wrap;gap:5px}.letter{display:inline-grid;place-items:center;width:clamp(27px,5.5vw,43px);height:47px;font-size:1.22rem;font-weight:850;border:1px solid #6e8386;border-radius:7px;background:#254550}.letter.right{background:#28684e;border-color:#80c69e}.letter.other{background:#735826;border-color:#d7bb78}.letter.no{background:#33434b;border-color:#66747a;color:#d9e1e0}.legend{display:flex;flex-wrap:wrap;gap:12px;color:var(--muted);font-size:.78rem}.legend span:before{display:inline-block;content:"";width:9px;height:9px;border-radius:2px;margin-right:5px;background:#6c8089}.legend span:nth-child(1):before{background:#61b88a}.legend span:nth-child(2):before{background:#ccad63}.choice-list{display:grid;gap:8px}.choice{display:block;text-align:left;border:1px solid #53717b;background:#27454e;color:var(--text);font-size:.93rem}.choice[aria-pressed=true]{border-color:#ffdb92;background:#3d5550;box-shadow:0 0 0 1px #ffdb92 inset}.ordering{display:grid;gap:7px}.orderstep{display:flex;align-items:center;gap:10px;text-align:left;font-size:.91rem}.orderbadge{display:inline-grid;place-items:center;flex:0 0 28px;height:28px;border-radius:50%;background:#0c252e;color:var(--gold)}.equation{font-family:system-ui,sans-serif;background:#263e43;color:#fbe4ae;border-radius:7px;padding:9px 11px;margin:10px 0;font-weight:700;font-size:.9rem}.table{width:100%;border-collapse:collapse;margin:10px 0;font-size:.92rem}.table th,.table td{text-align:left;padding:9px;border:1px solid #49616a}.table th{background:#31525a}.table td{background:#183742}.answer-chain{display:grid;gap:4px;margin-top:14px}.answer-chain div{padding:9px 11px;background:#294b44;border:1px solid #578573;border-radius:7px;text-align:center}.answer-chain .arrow{background:none;border:0;color:var(--gold);padding:0;font-weight:bold}.final-unlock{text-align:center;background:radial-gradient(ellipse at 50% 0,#426a58,#153a37 65%);border:1px solid #d0b16c;border-radius:20px;padding:35px 20px;margin:20px 0 35px}.final-unlock .big{font-size:5rem;line-height:1.1;margin:12px}.final-unlock h2{font-size:clamp(2.5rem,5vw,4.8rem);color:#ffdf9a}.final-unlock p{max-width:650px;margin:0 auto 15px}.stats{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:20px 0}.stats div{min-width:120px;background:#102e31;border:1px solid #799384;border-radius:12px;padding:10px 15px}.stats strong{display:block;font-size:1.6rem;color:#ffde98}.stats small{color:#e0eee4}.footer{border-top:1px solid #36505d;padding:16px 0 26px;color:#a9c3c6;font-size:.79rem;text-align:center}.checkpoint{display:flex;align-items:center;gap:7px;font-size:.8rem;color:#dfc99d;margin:12px 0 0}.checkpoint span{color:var(--mint)}[hidden]{display:none!important}@media(max-width:800px){.mission-layout{grid-template-columns:1fr}.sidebar{position:static}.mission-map{grid-template-columns:repeat(4,minmax(0,1fr))}.mission-button{display:flex;flex-direction:column;gap:2px;text-align:center}.mission-button .lock{margin:0}.hero-art{opacity:.25}.hero{padding:30px 24px}.intro-steps{grid-template-columns:1fr}.stage-body,.stage-header{padding:18px}.wrap{padding:0 13px}}@media(max-width:470px){.mission-map{grid-template-columns:repeat(2,minmax(0,1fr))}.tile-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{min-height:55px}.first-line{flex-direction:column;align-items:flex-start}.letter{height:40px}.intro-steps{gap:7px}.intro-steps div{padding:11px}.hero-art{display:none}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar"><a class="home" href="index.html">← Physics Lab</a><span class="eyebrow">GCSE Physics · Year 10</span><button class="small secondary" id="reset" hidden>Restart mission</button></div>
+  <section id="intro">
+    <header class="hero">
+      <div class="hero-copy"><div class="eyebrow">Advanced mission · Blackout Protocol</div><h1>Operation Christmas<span style="color:var(--gold)">.</span><br><span style="font-size:.48em;letter-spacing:-.025em;color:#f9daa2">Blackout Protocol</span></h1>
+      <p>The main power supply has failed. The backup battery has a strictly limited energy budget. Only the most resourceful physics teams can decipher the emergency protocols and get Santa airborne before the launch window closes.</p>
+      <div class="setup"><div class="team-field"><label for="team">Your team name</label><input id="team" maxlength="40" placeholder="e.g. The Kinetic Elves"></div><button class="primary" id="start">Accept the mission →</button></div></div>
+      <div class="hero-art" aria-hidden="true"><span>🎄</span>🛷<span>🎁</span></div>
+    </header>
+    <div class="ribbon"></div>
+    <div class="intro-steps">
+      <div><strong>👥 Two elves, one Chromebook</strong><span class="muted smalltext">One reads and explains, one types. Swap roles after every checkpoint.</span></div>
+      <div><strong>⏱️ Around 40 minutes</strong><span class="muted smalltext">Eight advanced checkpoints. Use a calculator, scrap paper and your equation sheet if your teacher allows it.</span></div>
+      <div><strong>🔐 Save Christmas Day</strong><span class="muted smalltext">Solve each puzzle to unlock the next. Equations are not supplied upfront; hints are available if you get stuck.</span></div>
+    </div>
+  </section>
+  <section id="game" hidden>
+    <div class="mission-layout">
+      <aside class="sidebar">
+        <div class="panel"><div class="eyebrow" id="teamname">Team</div><h3 style="margin:8px 0 0">Your rescue mission</h3><div class="progress-track" role="progressbar" aria-label="Checkpoints completed" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" id="progress-track"><div class="progress-fill" id="progress-fill"></div></div><p id="progress-text" class="smalltext muted" style="margin:0"></p></div>
+        <div class="mission-map" id="map" aria-label="Mission checkpoints"></div>
+        <div class="panel smalltext muted">Swap the driver after every door. Explain your reasoning to your partner before checking an answer.</div>
+      </aside>
+      <article class="stage" id="stage" aria-labelledby="stage-title">
+        <header class="stage-header"><span class="icon" id="stage-icon" aria-hidden="true"></span><div class="eyebrow" id="stage-tag"></div><h2 id="stage-title"></h2><p id="stage-intro"></p></header>
+        <div class="stage-body" id="stage-body"></div>
+      </article>
+    </div>
+  </section>
+  <section id="final" hidden class="final-unlock" aria-labelledby="final-title">
+    <div class="big" aria-hidden="true">🎄🎁🛷</div><div class="eyebrow">Mission accomplished · 25 December</div><h2 id="final-title">Christmas is saved!</h2>
+    <p id="final-team"></p><p>The backup battery has enough energy, the cargo is within its limit, and the sleigh is ready to fly. You solved the Blackout Protocol!</p>
+    <div class="stats"><div><strong>8 / 8</strong><small>Doors unlocked</small></div><div><strong id="final-hints">0</strong><small>Hints requested</small></div></div>
+    <div class="challenge" style="max-width:580px;margin:20px auto;text-align:left"><h3>Final debrief</h3><p>Without looking back, tell your partner one useful idea from the particle model and one from energy. What was the hardest challenge, and how did you solve it?</p></div>
+    <div class="challenge" style="max-width:580px;margin:20px auto;text-align:left">
+      <h3>⭐ Bonus for speedy elves</h3>
+      <p>After the launch a second sleigh must lift a 160 kg load (total moving mass) through 120 m. Its motor is 78% efficient. It has only 240 kJ of battery energy available. Will it reach the required height? If not, calculate the additional battery energy required. Use g = 10 N/kg.</p>
+      <details><summary style="cursor:pointer;color:#ffde98;font-weight:700">Check your bonus answer</summary><p style="margin-top:10px">Useful energy = 160 × 10 × 120 = 192,000 J. Input required = 192,000 ÷ 0.78 ≈ 246,154 J. No; the motor needs about 6.15 kJ more battery energy.</p></details>
+      <p>Explain why improving the efficiency of the motor increases the maximum height the sleigh can reach on the same battery.</p>
+      <details><summary style="cursor:pointer;color:#ffde98;font-weight:700">Check your explanation</summary><p style="margin-top:10px">With the same input energy, a higher efficiency means a larger fraction is transferred usefully to gravitational potential energy and less is dissipated. For fixed mass, h = ΔE/(mg), so the sleigh reaches a greater height.</p></details>
+    </div>
+    <button class="secondary" id="review">Review the checkpoints</button>
+  </section>
+  <footer class="footer">Physics Lab · Original GCSE practice challenges · Your progress is stored on this browser only.</footer>
+</div>
+<script>
+"use strict";
+const levels=[
+  {
+    "day": 18,
+    "icon": "🗝️",
+    "title": "The encrypted lock",
+    "type": "Wordplay",
+    "time": 4,
+    "intro": "Three encoded physics terms secure the emergency control room. Each clue contains both wordplay and a scientific definition.",
+    "hints": [
+      "Look for an anagram, a hidden word across word boundaries, and the first letters of five words.",
+      "DENSITY (TIN DYES rearranged); WORK (snoW OR Knitting); POWER (first letters of Polar Owls Wear Extra Ribbons)."
+    ],
+    "done": "The control room is open. You used both the physics definition and the wordplay."
+  },
+  {
+    "day": 19,
+    "icon": "📦",
+    "title": "The sixteen-tile vault",
+    "type": "Grouping puzzle",
+    "time": 5,
+    "intro": "Sixteen labels must be sorted into four groups of four. Some terms look as if they could go together, so think about the precise meanings.",
+    "hints": [
+      "Look for four energy stores, four transfer pathways, four changes of state, and four SI units.",
+      "Stores: elastic potential, chemical, kinetic, gravitational potential. Pathways: mechanically, electrically, heating, radiation. State changes: boiling, freezing, condensing, melting. Units: watt, joule, pascal, kilogram."
+    ],
+    "done": "Vault opened. A joule measures energy, whereas a watt measures the rate of energy transfer."
+  },
+  {
+    "day": 20,
+    "icon": "🔤",
+    "title": "The nine-letter code",
+    "type": "Letter puzzle",
+    "time": 3,
+    "intro": "A verb used in the conservation of energy is the password. Decode it using the letter feedback.",
+    "hints": [
+      "When energy spreads to the surroundings so it is less useful, we say that it does this. It begins with D.",
+      "DISSIPATE. It means energy spreads to the surroundings, often by heating."
+    ],
+    "done": "Correct! Dissipated energy is not destroyed: it becomes less useful."
+  },
+  {
+    "day": 21,
+    "icon": "🌡️",
+    "title": "The pressure chamber",
+    "type": "Explanation with distractors",
+    "time": 5,
+    "intro": "The emergency pneumatic system needs a pressure boost. A piston compresses a fixed mass of gas slowly enough that its temperature remains constant.",
+    "hints": [
+      "At constant temperature the mean kinetic energy does not change. Less volume means more frequent collisions with the walls.",
+      "Volume decreases → particles have less space → average kinetic energy and speed stay the same because temperature is constant → particles hit the walls more often per unit area → average force per unit area increases → pressure increases."
+    ],
+    "done": "You eliminated the distractors. Compression at constant temperature increases pressure even though the particles do not move faster on average."
+  },
+  {
+    "day": 22,
+    "icon": "⚖️",
+    "title": "The hollow gift",
+    "type": "Density and unit conversions",
+    "time": 5,
+    "intro": "A suspicious aluminium cube looks solid. Determine the volume of the hidden cavity inside it.",
+    "hints": [
+      "Use density = mass ÷ volume; convert the outer volume to m³ for the bulk density. Work out the volume of aluminium from the mass and aluminium density.",
+      "Outer volume = 8³ = 512 cm³; bulk density = 1.08 ÷ 0.000512 = 2109.4 kg/m³. Aluminium occupies 1.08 ÷ 2700 = 0.0004 m³ = 400 cm³. Cavity = 512 − 400 = 112 cm³."
+    ],
+    "done": "The cube is hollow. Its overall density includes the empty cavity, unlike the density of the aluminium itself."
+  },
+  {
+    "day": 23,
+    "icon": "🛷",
+    "title": "The runaway sledge",
+    "type": "Energy and stopping force",
+    "time": 6,
+    "intro": "Work backwards from energy transfers to determine a safe braking force. No equations are displayed unless you ask for a hint.",
+    "hints": [
+      "Use ΔGPE = mgh, KE = ½mv², and work done = force × distance. 70% of GPE lost becomes KE; all that KE is removed in braking.",
+      "GPE lost = 5040 J; KE = 0.70 × 5040 = 3528 J. v = √(2 × 3528/42) ≈ 12.96 m/s. Mean braking force = 3528/18 = 196 N."
+    ],
+    "done": "Test passed. Energy is conserved throughout; resistance transfers energy to thermal stores of the surroundings."
+  },
+  {
+    "day": 24,
+    "icon": "🧊",
+    "title": "The sub-zero rescue",
+    "type": "Heating, melting and efficiency",
+    "time": 6,
+    "intro": "The presents are encased in ice well below freezing. Plan the energy required for three different stages and account for waste energy.",
+    "hints": [
+      "Use ΔE = mcΔθ for ice and water, E = mL for melting. Add the three transfers. Useful power = efficiency × input power; time = energy ÷ useful power.",
+      "Ice warming: 0.60 × 2100 × 10 = 12600 J. Melting: 0.60 × 334000 = 200400 J. Water warming: 0.60 × 4200 × 20 = 50400 J. Total = 263400 J. Useful power = 520 W. Time = 506.54 s = 8.44 min."
+    ],
+    "done": "Rescue successful. Temperature stays constant during melting because potential energy increases but average kinetic energy does not."
+  },
+  {
+    "day": 25,
+    "icon": "⚡",
+    "title": "The last energy budget",
+    "type": "Final engineering challenge",
+    "time": 6,
+    "intro": "Christmas Day is here. The battery must defrost the controls and lift the sleigh. Calculate the maximum cargo and prove it can launch in time.",
+    "hints": [
+      "Input energy = useful energy ÷ efficiency. Subtract the defrosting energy from the battery total; motor useful energy = remaining input × 0.80. Rearrange mgh for total mass and subtract the empty sleigh. Use P = E/t.",
+      "Heater input = 84/0.70 = 120 kJ. Battery remaining = 330 kJ. Motor useful energy = 264 kJ. Total mass = 264000/(10 × 150) = 176 kg. Cargo = 66 kg. Motor time = 330000/2500 = 132 s. Time spare = 18 s."
+    ],
+    "done": "All systems ready. You saved Christmas and maximised the cargo without exceeding the battery budget."
+  }
+];
+const KEY="physics-lab-y10-blackout-protocol-v1";
+const $=id=>document.getElementById(id);
+function fresh(){return{started:false,team:"",completed:0,active:0,hints:0,used:{},data:{}}}
+let state=fresh();
+try{const raw=JSON.parse(localStorage.getItem(KEY)||"null");if(raw&&typeof raw==="object"&&Number.isInteger(raw.completed)&&raw.completed>=0&&raw.completed<=8){state={...fresh(),...raw};}}catch(e){}
+let current=0,body=null;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+function data(){return state.data[current]||(state.data[current]={})}
+function create(tag,cls,text){const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el}
+function append(parent,tag,cls,text){const el=create(tag,cls,text);parent.append(el);return el}
+function button(parent,label,fn,cls=""){const b=append(parent,"button",cls,label);b.type="button";b.onclick=fn;return b}
+function paragraph(parent,text,cls=""){return append(parent,"p",cls,text)}
+function field(parent,label,placeholder="",numeric=false,unit=""){const box=append(parent,"div","challenge");const id="f-"+current+"-"+parent.querySelectorAll("input").length;const l=append(box,"label","",label);l.htmlFor=id;l.style.fontWeight="700";l.style.display="block";l.style.marginBottom="8px";const row=append(box,"div","field");const i=append(row,"input");i.id=id;i.type="text";i.autocomplete="off";i.spellcheck=false;i.placeholder=placeholder;if(numeric)i.inputMode="decimal";if(unit)append(row,"span","unit",unit);return i}
+function feedback(parent){const f=append(parent,"div","feedback");f.setAttribute("role","status");f.hidden=true;return (msg,type="")=>{f.hidden=false;f.className="feedback"+(type?" "+type:"");f.textContent=msg;}}
+function hints(parent){const row=append(parent,"div","row");const hintBox=append(parent,"div","hint");let used=state.used[current]||0;const b=button(row,used===0?"💡 Get a hint":used===1?"Show more help":"Show help",()=>{
+ if((state.used[current]||0)<2){state.used[current]=(state.used[current]||0)+1;state.hints++;save();}
+ used=state.used[current];hintBox.hidden=false;hintBox.textContent=levels[current].hints[Math.min(used,2)-1];b.textContent=used<2?"Show more help":"Show help";});
+ hintBox.hidden=true;
+}
+function bindInput(input,k){input.value=data()[k]||"";input.addEventListener("input",()=>{data()[k]=input.value;save()})}
+function normalize(s){return s.trim().toUpperCase().replace(/\s+/g,"")}
+function number(s){const cleaned=s.trim().replace(/,/g,"").replace(/×\s*10\^?/g,"e").replace(/−/g,"-");return cleaned!==""?Number(cleaned):NaN}
+function closeEnough(a,b,tol=.012){return Number.isFinite(a)&&Math.abs(a-b)<=Math.max(Math.abs(b)*tol,0.000001)}
+function equation(parent,s){append(parent,"div","equation",s)}
+function modelChain(parent,steps){const box=append(parent,"div","answer-chain");steps.forEach((s,i)=>{if(i)append(box,"div","arrow","↓");append(box,"div","",s)})}
+function setProgress(){const n=state.completed;$("progress-fill").style.width=(n/8*100)+"%";$("progress-track").setAttribute("aria-valuenow",n);$("progress-text").textContent=n+" of 8 checkpoints completed";$("teamname").textContent=state.team||"Your team";const map=$("map");map.replaceChildren();levels.forEach((item,i)=>{const unlocked=i<=n;const b=button(map,"",()=>show(i),"mission-button"+(i===current?" active":"")+(i<n?" done":""));b.disabled=!unlocked;if(i===current)b.setAttribute("aria-current","step");append(b,"span","day",String(item.day));append(b,"span","",item.title);append(b,"span","lock",i<n?"✓":!unlocked?"🔒":"●")})}
+function complete(){if(current<state.completed)return;if(current!==state.completed)return;state.completed=current+1;save();setProgress();const children=body.querySelectorAll("input,textarea,button");children.forEach(el=>{el.disabled=true});completionPanel()}
+function completionPanel(){const panel=append(body,"div","complete");append(panel,"h3","",current===7?"🚀 Launch authorised!":"🔓 Checkpoint cleared");paragraph(panel,levels[current].done);if(current===7){button(panel,"Unlock Christmas Day! 🎄",showFinal,"primary")}else button(panel,"Open "+levels[current+1].day+" December →",()=>show(current+1),"primary");}
+function show(i){if(i<0||i>7||i>state.completed)return;current=i;state.active=i;save();$("intro").hidden=true;$("game").hidden=false;$("final").hidden=true;$("reset").hidden=false;const l=levels[i];$("stage-icon").textContent=l.icon;$("stage-tag").textContent=l.day+" December · "+l.type+" · ~"+l.time+" min";$("stage-title").textContent=l.title;$("stage-intro").textContent=l.intro;body=$("stage-body");body.replaceChildren();setProgress();builders[i](body);if(i<state.completed){body.querySelectorAll("input,textarea,button").forEach(el=>el.disabled=true);completionPanel()}$("stage").scrollIntoView({block:"start",behavior:"auto"})}
+function showFinal(){if(state.completed<8)return;$("game").hidden=true;$("intro").hidden=true;$("final").hidden=false;$("reset").hidden=false;$("final-team").textContent="Congratulations, "+(state.team||"physics experts")+"!";$("final-hints").textContent=state.hints;$("final").scrollIntoView({block:"start",behavior:"auto"})}
+function checkOnEnter(input,fn){input.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();fn()}})}
+function numericTask(parent,items,extraChecks=null){
+ const inputs=items.map((x,i)=>{const el=field(parent,x.q,"Enter a number",true,x.unit);bindInput(el,"n"+i);return el});
+ const row=append(parent,"div","row"),status=feedback(parent);
+ const check=()=>{const bad=[];inputs.forEach((inp,i)=>{const pass=closeEnough(number(inp.value),items[i].a,items[i].tol);inp.setAttribute("aria-invalid",String(!pass));if(!pass)bad.push(i+1)});if(bad.length){status("Check answer "+bad.join(", ")+". Use the stated units, avoid rounding until the end, and compare your working with your partner.","bad");return}if(extraChecks&&!extraChecks(status))return;status("All answers correct!","good");complete()};
+ button(row,"Check answers",check,"primary");inputs.forEach(i=>checkOnEnter(i,check));hints(parent);
+}
+function cryptic(parent){
+ const clues=[["1. TIN DYES, jumbled: mass per unit volume (7).", "DENSITY"], ["2. Hidden in ‘snow or knitting’: energy transferred when a force moves an object through a distance in the force’s direction (4).", "WORK"], ["3. Polar Owls Wear Extra Ribbons: initial letters give the rate of energy transfer (5).", "POWER"]];
+ const inputs=clues.map((c,i)=>{const a=field(parent,c[0],"Type the secret word");bindInput(a,"c"+i);return a});
+ const row=append(parent,"div","row"),status=feedback(parent);
+ function check(){const bad=inputs.map((el,i)=>normalize(el.value)!==clues[i][1]?i+1:null).filter(Boolean);if(bad.length){status("Not quite. Recheck clue "+bad.join(", ")+".","bad");return}status("Three correct secret words. The lock opens!","good");complete()}
+ button(row,"Decode the lock",check,"primary");inputs.forEach(el=>checkOnEnter(el,check));hints(parent);
+}
+const groups=[
+ {name:"Energy stores",words:["Chemical","Kinetic","Gravitational potential","Elastic potential"]},
+ {name:"Energy transfer pathways",words:["Mechanically","Electrically","Heating","Radiation"]},
+ {name:"Changes of state",words:["Melting","Freezing","Boiling","Condensing"]},
+ {name:"SI units",words:["Watt","Joule","Pascal","Kilogram"]}
+];
+function grouping(parent){
+ paragraph(parent,"Select four tiles that form a group and submit them. Each tile belongs to exactly one group.","muted");
+ const order=["Freezing","Watt","Mechanically","Kinetic","Boiling","Elastic potential","Radiation","Joule","Chemical","Condensing","Electrically","Pascal","Melting","Gravitational potential","Kilogram","Heating"];
+ let chosen=new Set();let solved=Array.isArray(data().groups)?data().groups:[];
+ const found=append(parent,"div","");const grid=append(parent,"div","tile-grid");const row=append(parent,"div","row"),status=feedback(parent);
+ function draw(){found.replaceChildren();for(const idx of solved){const g=groups[idx];if(!g)continue;const r=append(found,"div","solved-group");append(r,"strong","",g.name);append(r,"small","",g.words.join(" · "))}grid.replaceChildren();const used=solved.flatMap(i=>groups[i].words);order.filter(w=>!used.includes(w)).forEach(word=>{const b=button(grid,word,()=>{if(chosen.has(word))chosen.delete(word);else if(chosen.size<4)chosen.add(word);draw()},"tile");b.setAttribute("aria-pressed",String(chosen.has(word)));});submit.disabled=chosen.size!==4;}
+ const submit=button(row,"Submit group",()=>{const idx=groups.findIndex(g=>g.words.every(w=>chosen.has(w)));if(idx<0){const nearest=Math.max(...groups.filter((_,i)=>!solved.includes(i)).map(g=>g.words.filter(w=>chosen.has(w)).length));status(nearest===3?"One tile away. Three belong together.":"Not a matching group yet. Look for a shared physics idea.","bad");return}solved.push(idx);data().groups=solved;save();chosen.clear();draw();status("Correct group: "+groups[idx].name+".","good");if(solved.length===groups.length)complete()},"primary");
+ button(row,"Clear selection",()=>{chosen.clear();draw()});draw();hints(parent);
+}
+function wordPuzzle(parent){
+ const secret="DISSIPATE";paragraph(parent,"Clue: a nine-letter verb. What can energy do when it spreads to the surroundings and becomes less useful?");
+ const legend=append(parent,"div","legend");["✓ Correct place","~ Elsewhere","× Not in code"].forEach(t=>append(legend,"span","",t));
+ const history=append(parent,"div","word-history");const input=field(parent,"Enter a nine-letter guess","Nine letters");input.maxLength=9;bindInput(input,"guess");const row=append(parent,"div","row"),status=feedback(parent);
+ function evaluate(guess){let flags=Array(secret.length).fill("no"),pool=Array.from(secret);for(let i=0;i<secret.length;i++)if(guess[i]===secret[i]){flags[i]="right";pool[i]=null}for(let i=0;i<secret.length;i++)if(flags[i]!=="right"){const j=pool.indexOf(guess[i]);if(j>=0){flags[i]="other";pool[j]=null}}return flags}
+ function draw(){history.replaceChildren();for(const guess of (data().guesses||[])){const line=append(history,"div","wordrow");const flags=evaluate(guess);flags.forEach((flag,i)=>{const cell=append(line,"span","letter "+flag,guess[i]);const wording=flag==="right"?"correct position":flag==="other"?"in another position":"not in code";cell.setAttribute("aria-label",guess[i]+": "+wording);cell.title=wording;append(cell,"span","smalltext",flag==="right"?"✓":flag==="other"?"~":"×").style.cssText="font-size:.55rem;position:absolute;transform:translateY(14px)";cell.style.position="relative";})}}
+ function check(){const guess=normalize(input.value);if(!/^[A-Z]{9}$/.test(guess)){status("Enter exactly nine letters.","bad");return}data().guesses=data().guesses||[];data().guesses.push(guess);if(data().guesses.length>12)data().guesses.shift();data().guess="";input.value="";save();draw();if(guess===secret){status("Code cracked!","good");complete()}else status("Read the symbols and try again. You can use the hint if needed.","bad")}
+ draw();button(row,"Check code",check,"primary");checkOnEnter(input,check);hints(parent);
+}
+const ordered=["The volume of the gas decreases.", "The same number of particles occupy less space.", "Their average kinetic energy and speed stay the same because temperature is constant.", "Particles collide with the container walls more frequently per unit area.", "Average force per unit area exerted by the particles increases.", "The gas pressure increases.", "The particles themselves become smaller.", "The particles move faster because they have less space.", "The number of gas particles increases."];
+function chainPuzzle(parent){
+ paragraph(parent,"A fixed mass of gas is compressed at constant temperature. First, write or say an explanation for the increase in pressure. Then choose SIX statements in a logical causal order. Three statements are incorrect and must be left out.");
+ const draft=append(parent,"textarea");draft.setAttribute("aria-label","Your own explanation");draft.placeholder="Optional: write your explanation before building the chain.";bindInput(draft,"explanation");
+ const source=[7,3,0,6,5,2,8,1,4];let picked=Array.isArray(data().order)?data().order:[];const list=append(parent,"div","ordering");const row=append(parent,"div","row"),status=feedback(parent);
+ function draw(){list.replaceChildren();const seq=[...picked,...source.filter(i=>!picked.includes(i))];seq.forEach(id=>{const pos=picked.indexOf(id);const b=button(list,"",()=>{if(pos>=0)picked.splice(pos,1);else if(picked.length<6)picked.push(id);data().order=picked;save();draw()},"orderstep");b.setAttribute("aria-pressed",String(pos>=0));append(b,"span","orderbadge",pos>=0?String(pos+1):"＋");append(b,"span","",ordered[id]);});submit.disabled=picked.length!==6}
+ const submit=button(row,"Check explanation chain",()=>{if(![[0,1,2,3,4,5],[0,2,1,3,4,5],[2,0,1,3,4,5]].some(seq=>picked.length===6&&seq.every((x,i)=>picked[i]===x))){status("Check both the sequence and the statements you selected. Temperature is constant, so identify the distractors.","bad");return}status("Correct chain!","good");modelChain(parent,ordered.slice(0,6));complete()},"primary");
+ button(row,"Clear order",()=>{picked=[];data().order=picked;save();draw()});draw();hints(parent);
+}
+function density(parent){
+ const box=append(parent,"div","story");paragraph(box,"A cube made of aluminium has an external side length of 8.0 cm and a mass of 1.08 kg. Its density appears lower than pure aluminium (density 2700 kg/m³). Assume there is an air-filled cavity inside the cube and that the mass of air is negligible.");
+ numericTask(parent,[{q:"1. Calculate the external volume of the cube.",a:512,unit:"cm³"},{q:"2. Calculate the overall density of the cube.",a:2109.375,unit:"kg/m³"},{q:"3. Calculate the volume of the cavity.",a:112,unit:"cm³"}]);
+}
+function energy(parent){
+ const box=append(parent,"div","story");paragraph(box,"A loaded sledge of total mass 42 kg starts from rest at the top of a slope, 12 m above the bottom. During the descent, 30% of the gravitational potential energy lost is dissipated. The sledge then brakes to rest on level ground over a distance of 18 m. Use g = 10 N/kg.");
+ numericTask(parent,[{q:"1. Calculate the kinetic energy at the bottom of the slope, just before braking.",a:3528,unit:"J"},{q:"2. Calculate the speed at the bottom of the slope.",a:Math.sqrt(168),unit:"m/s"},{q:"3. Calculate the mean resultant resistive force during braking.",a:196,unit:"N"}]);
+}
+function ice(parent){
+ const box=append(parent,"div","story");paragraph(box,"A 0.60 kg block of ice starts at −10°C. A heater melts it and warms the resulting water to 20°C. The heater takes in electrical power of 800 W and is 65% efficient at transferring energy to the ice and water.");
+ equation(parent,"Specific heat capacity of ice = 2100 J/(kg °C) · Water = 4200 J/(kg °C)");
+ equation(parent,"Specific latent heat of fusion of ice = 334,000 J/kg");
+ const prompt=append(parent,"div","challenge");paragraph(prompt,"Select the accurate particle-level explanation of what happens during the melting stage.");const list=append(prompt,"div","choice-list");
+ let selected=data().melting||"";const opts=["Both average kinetic energy and potential energy increase.","Average kinetic energy stays constant while potential energy increases.","Potential energy stays constant while average kinetic energy increases.","Average kinetic and potential energy both stay constant."];
+ opts.forEach((opt,i)=>{const b=button(list,opt,()=>{selected=String(i);data().melting=selected;save();[...list.children].forEach((el,j)=>el.setAttribute("aria-pressed",String(i===j)))},"choice");b.setAttribute("aria-pressed",String(selected===String(i)))});
+ numericTask(parent,[{q:"1. Calculate the total useful energy needed to complete all three stages: warm the ice, melt it, and warm the water.",a:263400,unit:"J"},{q:"2. Calculate how long the whole process takes, in minutes.",a:263400/520/60,unit:"min"}],status=>{if(selected!=="1"){status("Your calculations are correct. Revisit the melting explanation.","bad");return false}return true});
+}
+function launch(parent){
+ const box=append(parent,"div","story");paragraph(box,"The backup battery can supply 450 kJ in total. First, a 70% efficient heater must transfer 84 kJ of useful energy to defrost the controls. All remaining battery energy is available to an 80% efficient lifting motor. The motor's electrical input power is 2.5 kW.");
+ paragraph(box,"The empty sleigh has a mass of 110 kg. It must be lifted 150 m, starting and finishing at rest. Use g = 10 N/kg. The launch window is 150 s, starting once defrosting finishes.");
+ numericTask(parent,[{q:"1. Calculate the electrical energy still available after defrosting.",a:330,unit:"kJ"},{q:"2. Calculate the maximum mass of cargo the sleigh can carry if all remaining energy is used by the motor.",a:66,unit:"kg"},{q:"3. Calculate how many seconds remain in the launch window once the fully loaded sleigh reaches its height.",a:18,unit:"s"}]);
+}
+const builders=[cryptic,grouping,wordPuzzle,chainPuzzle,density,energy,ice,launch];
+$("start").onclick=()=>{state.team=$("team").value.trim()||"The Physics Elves";state.started=true;save();show(0)};
+$("team").addEventListener("keydown",e=>{if(e.key==="Enter")$("start").click()});
+$("reset").onclick=()=>{if(confirm("Restart Operation Christmas and clear this team's progress on this browser?")){state=fresh();save();$("game").hidden=true;$("final").hidden=true;$("intro").hidden=false;$("reset").hidden=true;$("team").value="";window.scrollTo(0,0)}};
+$("review").onclick=()=>show(7);
+if(state.started){if(state.completed===8)showFinal();else show(Math.min(state.completed,Math.max(0,Number(state.active)||0)));}
+</script>
+</body>
+</html>
