@@ -106,8 +106,21 @@ main { max-width: 1050px; margin: auto; padding: 65px 24px 90px; }
 
 /* Christmas revision cards */
 
+.christmas-cards {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (min-width: 651px) and (max-width: 900px) {
+  .christmas-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .christmas-cards .year10-card {
+    grid-column: 1 / -1;
+  }
+}
+
 .christmas-card {
-  min-height: 310px;
+  min-height: 350px;
   background: linear-gradient(135deg, #143f32, #102b24);
   border: 1px solid #b99b55;
   position: relative;
@@ -118,6 +131,10 @@ main { max-width: 1050px; margin: auto; padding: 65px 24px 90px; }
   background: linear-gradient(135deg, #77283b, #411b29);
 }
 
+.christmas-card.year10-card {
+  background: linear-gradient(135deg, #244d65, #172d46);
+}
+
 .christmas-card:hover, .christmas-card:focus-visible {
   border-color: #f5c97a;
   box-shadow: 0 12px 35px #0005;
@@ -125,11 +142,12 @@ main { max-width: 1050px; margin: auto; padding: 65px 24px 90px; }
 
 .christmas-card .tag, .christmas-card .launch { color: #f5c97a; }
 
-.christmas-card h3 { font-size: clamp(1.65rem, 3vw, 2.2rem); }
+.christmas-card h3 { font-size: clamp(1.6rem, 2.6vw, 1.8rem); }
 
 .christmas-card p { color: #d2e4db; }
 
 .as-card p { color: #f1dedc; }
+.year10-card p { color: #d7e5f2; }
 
 .christmas-decoration {
   position: absolute;
@@ -192,7 +210,7 @@ main { max-width: 1050px; margin: auto; padding: 65px 24px 90px; }
   <section aria-labelledby="christmas">
     <h2 class="section-title" id="christmas">Christmas revision</h2>
 
-    <div class="cards">
+    <div class="cards christmas-cards">
 
       <a class="card christmas-card" href="physics-advent.html">
         <div class="christmas-decoration" aria-hidden="true">❄️</div>
@@ -225,6 +243,21 @@ main { max-width: 1050px; margin: auto; padding: 65px 24px 90px; }
           questions and spaced recall. Open any day you like!
         </p>
         <span class="launch">Open the Christmas Calendar ↗</span>
+      </a>
+
+      <a class="card christmas-card year10-card" href="year10_christmas_escape.html">
+        <div class="christmas-decoration" aria-hidden="true">❄️</div>
+        <div class="christmas-stars" aria-hidden="true">✦ ✧ ✦</div>
+        <div class="icon" aria-hidden="true">🛷</div>
+
+        <span class="tag">GCSE Physics · Year 10 · Escape Room</span>
+        <h3>Operation Christmas</h3>
+        <p>
+          Can you save Christmas? Team up to solve eight
+          festive physics puzzles covering the particle model
+          and energy. Crack the codes and rescue Santa's workshop.
+        </p>
+        <span class="launch">Accept the mission ↗</span>
       </a>
 
     </div>
